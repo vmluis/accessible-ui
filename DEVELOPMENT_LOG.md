@@ -15,3 +15,24 @@ its keyboard controls, and the cost model if it stays free of UI concerns.
 Anything used once stays in the dashboard. The dashboard is the only consumer
 until the library is published as a tagged dependency; no component is copied
 between the two repositories.
+
+## 2026-12-18 — Formatting module extracted
+
+The dashboard reached its MVP with green CI, so `accessible-ui` now starts
+paying for itself. The `Intl` formatting helpers moved here whole: consumption,
+currency, tariff rates, percentages, signed changes and UTC dates, with their
+tests and the same `en-GB` / EUR / UTC behaviour. The API stays as it was in
+the dashboard; locale options wait until a second consumer needs them.
+
+The package is `@vmluis/accessible-ui`, versioned `0.1.0` and tagged `v0.1.0`.
+It is consumed from source through a git tag while there is no registry
+release, and `pnpm build` emits `dist/` with ESM and declarations;
+[ADR 0001](docs/adr/0001-source-consumption-via-git-tag.md) records the
+trade-off. The CI workflow now type-checks, tests and builds the package
+instead of checking that two docs files exist.
+
+`energy-dashboard` drops its local copy of the module and imports the helpers
+from the pinned package; the lockfile records the tag's commit.
+
+Next: keep the chart shell and keyboard controls in the dashboard until they
+need a second consumer, then decide whether they move here as components.
