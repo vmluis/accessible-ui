@@ -20,6 +20,7 @@
     "src"
   ],
   "scripts": {
+    "lint": "oxlint src",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
     "test:run": "vitest run",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "oxlint": "1.99.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

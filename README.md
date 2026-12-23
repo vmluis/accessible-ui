@@ -71,13 +71,14 @@ Requires Node 22 and pnpm 12.
 
 ```sh
 pnpm install
+pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-CI runs the type check, the tests and the build on every pull request and on
-`main`.
+CI runs the lint check, the type check, the tests and the build on every pull
+request and on `main`.
 
 ## License
 

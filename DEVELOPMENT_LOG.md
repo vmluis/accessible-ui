@@ -36,3 +36,20 @@ from the pinned package; the lockfile records the tag's commit.
 
 Next: keep the chart shell and keyboard controls in the dashboard until they
 need a second consumer, then decide whether they move here as components.
+
+## 2026-12-23 — Lint gate with oxlint
+
+CI now checks the library with oxlint before type-checking. typescript-eslint
+8.77 does not support the workspace's TypeScript 7.1 yet, so this repository
+also pins oxlint 1.99.0 as a dev dependency and runs it through `pnpm lint`.
+
+`.oxlintrc.json` enables the correctness and suspicious categories as errors
+with the TypeScript, unicorn, oxc, Vitest and import plugins. No rule is
+disabled and the current three source files pass without suppression.
+
+Verified with a frozen lockfile: `pnpm lint` clean (3 files, 154 rules),
+`pnpm typecheck` clean, 6 tests passing and `pnpm build` clean. A temporary
+`debugger` statement made the gate fail as expected.
+
+Next: keep the formatting module stable until a second consumer needs a new
+export or locale option.
